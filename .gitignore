@@ -1,5 +1,6 @@
 # compiled stuff
 a.out
+test_main.c
 
 # CCLS
 .ccls-cache
