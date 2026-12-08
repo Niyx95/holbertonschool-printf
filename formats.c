@@ -37,10 +37,11 @@ int is_valid_string(va_list list)
 	int i;
 	char* s;
 	
+	i = 0;
 	s = va_arg(list, char*);
 	while (s[i] != '\0')
 	{
-		write(1, &i, 1);
+		write(1, s+i, 1);
 		i++;
 	}
 	return (i);
