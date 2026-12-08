@@ -12,6 +12,6 @@ int check_letter(va_list *list);
 unsigned int _printf(const char *format, ...);
 unsigned int print_format(char c, va_list ap);
 
-int pow(int b, int n);
+int _pow(int b, int n);
 
 #endif /* MAIN_H_ */

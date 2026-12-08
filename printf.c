@@ -16,7 +16,7 @@ unsigned int _printf(const char *format, ...)
 	if (!format)
 		return (0);
 	/* we assume that #specifiers == #args */
-	
+
 	va_start(ap, format);
 	i = 0;
 	count = 0;
@@ -67,7 +67,7 @@ unsigned int print_format(char c, va_list ap)
 	}
 	case '%':
 	{
-		return(write(1, &c, 1));
+		return (write(1, &c, 1));
 	}
 	default: /* this should never happen, we've already checked c */
 		return (0);
@@ -77,6 +77,6 @@ unsigned int print_format(char c, va_list ap)
 /*
  * int check_char(char c)
  * {
- * 	return(1);
+ *	return(1);
  * }
  */
