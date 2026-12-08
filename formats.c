@@ -32,6 +32,11 @@ int is_valid_char(va_list list)
 	chr = (char)va_arg(list, int);
 	return(write(1, &chr, 1));
 }
+/**
+ * is_valid_string - iterate trough string and write to stdout
+ * @list: pointer to va_list
+ * Return: int
+ */
 int is_valid_string(va_list list)
 {
 	int i;
