@@ -59,8 +59,20 @@ unsigned int print_format(char c, va_list ap)
 	{
 	case 'c':
 	{
-		is_valid_char(ap);
-		return (1);
+		return (is_valid_char(ap));
+	}
+	case 's':
+	{
+		return (is_valid_string(ap));
+	}
+	case 'i':
+	case 'd':
+	{
+		return (check_int(ap));
+	}
+	case '%':
+	{
+		return(write(1, &c, 1));
 	}
 	default: /* this should never happen, we've already checked c */
 		return (0);
