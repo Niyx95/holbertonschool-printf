@@ -2,6 +2,7 @@
 #define MAIN_H_
 #include <stdarg.h>
 #include <unistd.h>
+#include <stdlib.h>
 
 int check_char(char chr);
 int is_valid_char(va_list list);

@@ -13,7 +13,7 @@ unsigned int _printf(const char *format, ...)
 	va_list ap;
 
 	if (!format)
-		return (print_null());
+		exit(1);
 	va_start(ap, format);
 	i = 0;
 	count = 0;
