@@ -1,0 +1,85 @@
+#include <stdarg.h>
+#include <unistd.h>
+#include "main.h"
+/**
+ * check_char - check for specifier
+ * @chr: char to check
+ * Return: int (True of False)
+ */
+int check_char(char chr)
+{
+	switch (chr)
+	{
+		case 'c':
+		case 's':
+		case '%':
+		case 'd':
+		case 'i':
+			return (1);
+		default:
+			return (0);
+	}
+}
+/**
+ * is_valid_char - helper checking a letter specifier
+ * @list: pointer to va_lisr
+ * Return: int
+ */
+int is_valid_char(va_list list)
+{
+	char chr;
+
+	chr = (char)va_arg(list, int);
+	return(write(1, &chr, 1));
+}
+int is_valid_string(va_list list)
+{
+	int i;
+	char* s;
+	
+	s = va_arg(list, char*);
+	while (s[i] != '\0')
+	{
+		write(1, &i, 1);
+		i++;
+	}
+	return (i);
+}
+/**
+ * check_int - handle %d
+ * *list: pointer to va_list
+ * Return: int
+ */
+int check_int(va_list list)
+{
+	int count, digit, num;
+	char c;
+	
+	num = (int)va_arg(list, int);
+	count = 0;
+
+	if (num < 0)
+	{
+		c = '-';
+		write(1, &c, 1);
+		count++;
+		num *= -1;
+	}
+	digit = 1;
+	while (num / 10 > 0)
+	{
+		num /= 10;
+		digit++;
+	}
+	while (digit > 0)
+	{
+		c = (num / _pow(10, digit - 1)) + '0';
+		write(1, &c, 1);
+		count++;
+		num = num % _pow(10, digit - 1);
+		digit--;
+	}
+
+	return (count);
+}
+
