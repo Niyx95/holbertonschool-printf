@@ -63,25 +63,27 @@ int is_valid_string(va_list list)
  */
 int check_int(va_list list)
 {
-	int count, digit, tmp;
-	long num;
+	int count, digit;
+	int num;
+	unsigned long n, tmp;
 	char c;
 	
-	num = (long)va_arg(list, int);
+	num = va_arg(list, int);
 	count = 0;
 
+	n = num;
 	if (num < 0)
 	{
 		c = '-';
 		write(1, &c, 1);
 		count++;
-		num *= -1;
+		n = (long)num * -1;
 	}
-	tmp = num;
+	tmp = n;
 	digit = 1;
-	while (num / 10 > 0)
+	while (n / 10 > 0)
 	{
-		num /= 10;
+		n /= 10;
 		digit++;
 	}
 	while (digit > 0)
