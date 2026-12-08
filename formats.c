@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include "main.h"
+#include <stdio.h>
 /**
  * check_char - check for specifier
  * @chr: char to check
@@ -52,7 +53,7 @@ int is_valid_string(va_list list)
  */
 int check_int(va_list list)
 {
-	int count, digit, num;
+	int count, digit, num, tmp;
 	char c;
 	
 	num = (int)va_arg(list, int);
@@ -65,6 +66,7 @@ int check_int(va_list list)
 		count++;
 		num *= -1;
 	}
+	tmp = num;
 	digit = 1;
 	while (num / 10 > 0)
 	{
@@ -73,10 +75,10 @@ int check_int(va_list list)
 	}
 	while (digit > 0)
 	{
-		c = (num / _pow(10, digit - 1)) + '0';
+		c = (tmp / _pow(10, digit - 1)) + '0';
 		write(1, &c, 1);
 		count++;
-		num = num % _pow(10, digit - 1);
+		tmp = tmp % _pow(10, digit - 1);
 		digit--;
 	}
 

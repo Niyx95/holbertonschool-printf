@@ -8,8 +8,12 @@ int main(void)
 {
 	int i;
 
-	i = _printf("Hello%%! %s\n", "hello");
-	printf("-> %d\n", i);
+	_printf(NULL);
+	_printf("%");
+	_printf("%K\n");
+	_printf("%!\n");
+	/* _printf("Hello%%! %s\n", "hello"); */
+	_printf("-> %d\n", 689);
 	i = _printf("hello\n");
 	printf("-> %d\n", i);
 	return (0);

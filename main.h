@@ -10,6 +10,7 @@ int check_int(va_list list);
 
 unsigned int _printf(const char *format, ...);
 unsigned int print_format(char c, va_list ap);
+void print_with_percent(char c);
 
 int _pow(int b, int n);
 
