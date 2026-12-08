@@ -44,7 +44,11 @@ int is_valid_string(va_list list)
 	
 	i = 0;
 	s = va_arg(list, char*);
-	while (s[i] != '\0' && s != NULL)
+	if (s == NULL)
+	{
+		s = "(null)";
+	}
+	while (s[i] != '\0')
 	{
 		write(1, s+i, 1);
 		i++;
