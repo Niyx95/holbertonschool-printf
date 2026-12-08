@@ -13,7 +13,7 @@ unsigned int _printf(const char *format, ...)
 	va_list ap;
 
 	if (!format)
-		return (0);
+		return (print_null());
 	va_start(ap, format);
 	i = 0;
 	count = 0;
@@ -94,4 +94,17 @@ void print_with_percent(char c)
 	percent = '%';
 	write(1, &percent, 1);
 	write(1, &c, 1);
+}
+
+/**
+ * print_null - prints the string "(null)"
+ *
+ * Return: 6.
+ */
+unsigned int print_null(void)
+{
+	char *s;
+
+	s = "(null)";
+	return(write(1, s, 6));
 }
