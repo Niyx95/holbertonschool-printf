@@ -62,10 +62,11 @@ int is_valid_string(va_list list)
  */
 int check_int(va_list list)
 {
-	int count, digit, num, tmp;
+	int count, digit, tmp;
+	long num;
 	char c;
 	
-	num = (int)va_arg(list, int);
+	num = (long)va_arg(list, int);
 	count = 0;
 
 	if (num < 0)
