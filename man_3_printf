@@ -1,0 +1,128 @@
+.TH _PRINTF 3 "December 2026" "v1.0" "Library Functions Manual"
+.SH NAME
+_printf - formatted output to stdout
+.SH LIBRARY
+Custom library (main.h)
+.SH SYNOPSIS
+.nf
+\fB#include "main.h"\fR
+.PP
+\fBunsigned int _printf(const char *\fIformat\fB, ...);\fR
+.fi
+.SH DESCRIPTION
+.BR _printf ()
+writes output to the standard output stream (stdout) under the control of the
+.I format
+string.
+.PP
+The format string is made of ordinary characters, which are copied unchanged to
+stdout, and conversion specifiers. Every conversion specifier must be preceded
+by a percent sign (%).
+.PP
+The following specifiers are supported:
+.TP
+.B %c
+Writes a single character (1 byte) to stdout.
+.TP
+.B %s
+Writes the string pointed to by the
+.B char *
+argument, up to but not including the terminating null byte.
+If the argument is NULL, the string "(null)" is written instead.
+.TP
+.B %d
+Writes the
+.B int
+argument to stdout as a signed decimal number. A minus sign is written first if
+the number is negative.
+.TP
+.B %i
+Behaves exactly like
+.BR %d .
+.TP
+.B %%
+Writes a single percent sign to stdout.
+.PP
+If the character after a percent sign is not a supported specifier,
+.BR _printf ()
+writes the percent sign followed by that character.
+.SH RETURN VALUE
+On success,
+.BR _printf ()
+returns the number of characters written to stdout. The terminating null byte of
+the format string is not counted.
+.PP
+Unlike
+.BR printf (3),
+this function does not return \-1 on error. Instead, it terminates the program:
+.IP \(bu 2
+with exit status 1 if
+.I format
+is NULL;
+.IP \(bu 2
+with exit status 2 if
+.I format
+ends with a single percent sign.
+.SH NOTES
+Output is written with
+.BR write (2)
+and is therefore not buffered.
+.PP
+Flags, field width, precision and length modifiers are not supported.
+Conversions other than those listed above (for example %u or %x) are not
+supported.
+.SH EXAMPLES
+To print a decimal value:
+.PP
+.RS
+.nf
+#include "main.h"
+
+int main(void)
+{
+	int n = 1337;
+
+	_printf("Hello World %d\en", n);
+	return (0);
+}
+.fi
+.RE
+.PP
+To print INT_MIN (change it to INT_MAX accordingly):
+.PP
+.RS
+.nf
+#include "main.h"
+#include <limits.h>
+
+int main(void)
+{
+	_printf("INT_MIN: %d\en", INT_MIN);
+	return (0);
+}
+.fi
+.RE
+.PP
+To print multiple specifiers and a whole string:
+.PP
+.RS
+.nf
+#include "main.h"
+
+int main(void)
+{
+	char *name = "Johnny";
+	int age = 69;
+
+	_printf("Hello, my name is %s, and I am %d years old\en", name, age);
+	return (0);
+}
+.fi
+.RE
+.SH AUTHORS
+Nikolas Dagai, GitHub: https://github.com/Niyx95
+.br
+Mint Raines, GitHub: https://github.com/verymintyfresh
+.SH SEE ALSO
+.BR printf (3),
+.BR write (2)
