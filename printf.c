@@ -29,11 +29,6 @@ unsigned int _printf(const char *format, ...)
 				count += print_format(format[i + 1], ap);
 				i++;
 			}
-			else
-			{
-				write(1, format + i, 1); /* literal % is ok */
-				count++;
-			}
 		}
 		else
 		{
