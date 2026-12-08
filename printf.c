@@ -57,6 +57,11 @@ unsigned int print_format(char c, va_list ap)
 {
 	switch (c)
 	{
+	case 'c':
+	{
+		is_valid_char(ap);
+		break;
+	}
 	default: /* this should never happen, we've already checked c */
 		return (0);
 	}
