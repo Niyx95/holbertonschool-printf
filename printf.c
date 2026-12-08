@@ -9,14 +9,11 @@
  */
 unsigned int _printf(const char *format, ...)
 {
-	unsigned int i;
+	unsigned int i, count;
 	va_list ap;
-	unsigned int count;
 
 	if (!format)
 		return (0);
-	/* we assume that #specifiers == #args */
-
 	va_start(ap, format);
 	i = 0;
 	count = 0;
@@ -24,9 +21,20 @@ unsigned int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (check_char(format[i + 1])) /* guaranteed to exist */
+			if (format[i + 1] == '\0')
+			{
+				write(1, format, 1);
+				count++;
+			}
+			else if (check_char(format[i + 1]))
 			{
 				count += print_format(format[i + 1], ap);
+				i++;
+			}
+			else
+			{
+				print_with_percent(format[i + 1]);
+				count += 2;
 				i++;
 			}
 		}
@@ -37,7 +45,6 @@ unsigned int _printf(const char *format, ...)
 		}
 		i++;
 	}
-
 	return (count);
 }
 
@@ -74,9 +81,17 @@ unsigned int print_format(char c, va_list ap)
 	}
 }
 
-/*
- * int check_char(char c)
- * {
- *	return(1);
- * }
+/**
+ * print_with_percent - prints a normal character after a %
+ * @c: the character
+ *
+ * Return: nothing.
  */
+void print_with_percent(char c)
+{
+	char percent;
+
+	percent = '%';
+	write(1, &percent, 1);
+	write(1, &c, 1);
+}

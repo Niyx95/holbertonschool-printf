@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include "main.h"
+#include <stdio.h>
 /**
  * check_char - check for specifier
  * @chr: char to check
