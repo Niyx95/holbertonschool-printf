@@ -23,8 +23,7 @@ unsigned int _printf(const char *format, ...)
 		{
 			if (format[i + 1] == '\0')
 			{
-				write(1, format, 1);
-				count++;
+				exit(2);
 			}
 			else if (check_char(format[i + 1]))
 			{
