@@ -60,7 +60,7 @@ unsigned int print_format(char c, va_list ap)
 	case 'c':
 	{
 		is_valid_char(ap);
-		break;
+		return (1);
 	}
 	default: /* this should never happen, we've already checked c */
 		return (0);
