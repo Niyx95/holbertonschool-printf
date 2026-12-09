@@ -1,4 +1,5 @@
 #include "main.h"
+#include <stdio.h>
 
 /**
  * _printf - prints a string with optional variables
@@ -21,21 +22,17 @@ unsigned int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i + 1] == '\0')
+			if (format[i + 1] == 'R')
 			{
-				return (-1);
+				count += repeat(va_arg(ap, int),
+						format, i + 2, ap);
+				if (format[i + 2] == '%')
+					i += 1; /* skip extra % */
+				i += 2; /* skip %R */
 			}
 			else if (check_char(format[i + 1]))
 			{
-				count += print_format(format[i + 1], ap,
-						      format, i);
-				i++;
-			}
-			else
-			{
-				print_with_percent(format[i + 1]);
-				count += 2;
-				i++;
+				count += repeat(1, format, i, ap);
 			}
 		}
 		else
@@ -43,7 +40,7 @@ unsigned int _printf(const char *format, ...)
 			write(1, format + i, 1);
 			count++;
 		}
-		i++;
+		i++; /* skip to next character */
 	}
 	return (count);
 }
@@ -57,13 +54,10 @@ unsigned int _printf(const char *format, ...)
  *
  * Return: the number of bytes printed
  */
-unsigned int print_format(char c, va_list ap,
-			  const char *format, unsigned int i)
+unsigned int print_format(char c, va_list ap)
 {
 	switch (c)
 	{
-	case 'R':
-		return (repeat(ap, format, i));
 	case 'c':
 		return (is_valid_char(ap));
 	case 's':
@@ -108,40 +102,45 @@ unsigned int print_null(void)
 
 /**
  * repeat - repeats the next specifier a given number of times
- * @ap: the list of arguments
+ * @n: the number of times to repeat
  * @format: the format string
  * @i: current position in the format string
  *
  * Return: the number of bytes printed
  */
-unsigned int repeat(va_list ap, const char *format, unsigned int i)
+unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 {
 	unsigned int count;
 	int j;
+	const char *next;
+	va_list tmp;
 
 	count = 0;
 	j = 0;
-	while (j < va_arg(ap, int))
+	while (j < n)
 	{
-		if (format[i + 2] == '%')
-			if (format[i + 1] == '\0')
+		va_copy(tmp, ap);
+		next = format + i;
+		if (*next == '%')
+			if (*(next + 1) == '\0')
 			{
 				return (-1);
 			}
-			else if (check_char(format[i + 1]))
+			else if (check_char(*(next + 1)))
 			{
-				count += print_format(format[i + 1], ap,
-						      format, i);
-				i++;
+				count += print_format(*(next + 1), tmp);
 			}
 			else
 			{
-				print_with_percent(format[i + 1]);
+				print_with_percent(*(next + i));
 				count += 2;
 				i++;
 			}
 		else
-			write(1, format + i + 2, 1);
+			write(1, next, 1);
 		j++;
+		va_end(tmp);
 	}
+
+	return (count);
 }
