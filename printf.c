@@ -114,9 +114,11 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 	int j;
 	const char *next;
 	va_list tmp;
+	int consumed;
 
 	count = 0;
 	j = 0;
+	consumed = 0;
 	while (j < n)
 	{
 		va_copy(tmp, ap); /* store a copy of the next argument */
@@ -126,8 +128,13 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 			{
 				return (-1);
 			}
+			else if (*(next + 1) == '%')
+			{
+				write(1, next + 1, 1);
+			}
 			else if (check_char(*(next + 1)))
 			{
+				consumed = 1;
 				count += print_format(*(next + 1), tmp);
 			}
 			else
@@ -142,6 +149,7 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 		va_end(tmp);
 	}
 	
-	va_arg(ap, void *); /* consume the actual argument */
+	if (consumed)
+		va_arg(ap, void *); /* consume the actual argument */
 	return (count);
 }
