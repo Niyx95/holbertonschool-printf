@@ -31,7 +31,7 @@ unsigned int _printf(const char *format, ...)
 					i += 1;
 				i += 2;
 			}
-			else if (check_char(format[i + 1]))
+			else 
 			{
 				count += repeat(1, format, i, ap);
 				i++;
@@ -142,7 +142,7 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 			}
 			else
 			{
-				print_with_percent(*(next + i));
+				print_with_percent(*(next + 1));
 				count += 2;
 				i++;
 			}
