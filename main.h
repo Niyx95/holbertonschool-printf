@@ -10,10 +10,11 @@ int is_valid_string(va_list list);
 int check_int(va_list list);
 
 unsigned int _printf(const char *format, ...);
-unsigned int print_format(char c, va_list ap);
+unsigned int print_format(char c, va_list ap, const char *format, unsigned int i);
 void print_with_percent(char c);
 unsigned int print_null(void);
 
+unsigned int repeat(va_list ap, const char *format, unsigned int i);
 int _pow(int b, int n);
 
 #endif /* MAIN_H_ */
