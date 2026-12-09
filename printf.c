@@ -27,12 +27,13 @@ unsigned int _printf(const char *format, ...)
 				count += repeat(va_arg(ap, int),
 						format, i + 2, ap);
 				if (format[i + 2] == '%')
-					i += 1; /* skip extra % */
-				i += 2; /* skip %R */
+					i += 1;
+				i += 2;
 			}
 			else if (check_char(format[i + 1]))
 			{
 				count += repeat(1, format, i, ap);
+				i++;
 			}
 		}
 		else
@@ -40,7 +41,7 @@ unsigned int _printf(const char *format, ...)
 			write(1, format + i, 1);
 			count++;
 		}
-		i++; /* skip to next character */
+		i++;
 	}
 	return (count);
 }
