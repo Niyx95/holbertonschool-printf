@@ -120,8 +120,9 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 	j = 0;
 	while (j < n)
 	{
-		va_copy(tmp, ap);
+		va_copy(tmp, ap); /* store a copy of the next argument */
 		next = format + i;
+		printf("NEXT :: %c", *next);
 		if (*next == '%')
 			if (*(next + 1) == '\0')
 			{
@@ -142,6 +143,7 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 		j++;
 		va_end(tmp);
 	}
-
+	
+	va_arg(ap, void *); /* consume the actual argument */
 	return (count);
 }
