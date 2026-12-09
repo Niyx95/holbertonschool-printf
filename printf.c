@@ -13,7 +13,7 @@ unsigned int _printf(const char *format, ...)
 	va_list ap;
 
 	if (!format)
-		exit(1);
+		return (-1);
 	va_start(ap, format);
 	i = 0;
 	count = 0;
@@ -23,7 +23,7 @@ unsigned int _printf(const char *format, ...)
 		{
 			if (format[i + 1] == '\0')
 			{
-				exit(2);
+				return (-1);
 			}
 			else if (check_char(format[i + 1]))
 			{
