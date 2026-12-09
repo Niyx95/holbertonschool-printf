@@ -131,6 +131,7 @@ unsigned int repeat(int n, const char *format, unsigned int i, va_list ap)
 			else if (*(next + 1) == '%')
 			{
 				write(1, next + 1, 1);
+				count += 1;
 			}
 			else if (check_char(*(next + 1)))
 			{
