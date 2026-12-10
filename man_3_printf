@@ -43,6 +43,10 @@ Behaves exactly like
 .B %%
 Writes a single percent sign to stdout.
 .PP
+.TP
+.B %R
+writes the amount of times passed in to stdout. (see example)
+.PP
 If the character after a percent sign is not a supported specifier,
 .BR _printf ()
 writes the percent sign followed by that character.
@@ -119,6 +123,20 @@ int main(void)
 }
 .fi
 .RE
+.PP
+To print a char or char sequence a fixed amount of times:
+.PP
+.RS
+.nf
+#include "main.h"
+
+int main(void)
+{
+	char *s = 'a';
+
+	_printf("a char %R times\en", char);
+	return (0);
+}
 .SH AUTHORS
 Nikolas Dagai, GitHub: https://github.com/Niyx95
 .br
