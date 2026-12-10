@@ -14,6 +14,7 @@ unsigned int print_format(char c, va_list ap);
 void print_with_percent(char c);
 unsigned int print_null(void);
 
+unsigned int repeat(int n, const char *format, unsigned int i, va_list ap);
 int _pow(int b, int n);
 
 #endif /* MAIN_H_ */
