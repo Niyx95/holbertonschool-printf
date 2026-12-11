@@ -1,6 +1,6 @@
-.TH _PRINTF 3 "December 2026" "v1.0" "Library Functions Manual"
+.TH _PRINTF 3 "December 2026" "v1.1" "Library Functions Manual"
 .SH NAME
-_printf - formatted output to stdout
+_printf - prints formatted output to stdout
 .SH LIBRARY
 Custom library (main.h)
 .SH SYNOPSIS
@@ -21,31 +21,33 @@ by a percent sign (%).
 .PP
 The following specifiers are supported:
 .TP
-.B %c
+.B c
 Writes a single character (1 byte) to stdout.
 .TP
-.B %s
+.B s
 Writes the string pointed to by the
 .B char *
 argument, up to but not including the terminating null byte.
 If the argument is NULL, the string "(null)" is written instead.
 .TP
-.B %d
+.B d
 Writes the
 .B int
 argument to stdout as a signed decimal number. A minus sign is written first if
 the number is negative.
 .TP
-.B %i
+.B i
 Behaves exactly like
 .BR %d .
 .TP
-.B %%
+.B %
 Writes a single percent sign to stdout.
 .PP
 .TP
-.B %R
-writes the amount of times passed in to stdout. (see example)
+.B R
+repeats the next character or specifier a number of times to stdout given by the
+.B int
+argument. (see example)
 .PP
 If the character after a percent sign is not a supported specifier,
 .BR _printf ()
@@ -56,15 +58,13 @@ On success,
 returns the number of characters written to stdout. The terminating null byte of
 the format string is not counted.
 .PP
-Unlike
+Like
 .BR printf (3),
-this function does not return \-1 on error. Instead, it terminates the program:
+this function returns \-1 on error. Specifically, the function returns \-1 if:
 .IP \(bu 2
-with exit status 1 if
 .I format
-is NULL;
+is NULL; or if
 .IP \(bu 2
-with exit status 2 if
 .I format
 ends with a single percent sign.
 .SH NOTES
@@ -132,7 +132,7 @@ To print a char or char sequence a fixed amount of times:
 
 int main(void)
 {
-	char *s = 'a';
+	char s = 'a';
 
 	_printf("a char %R times\en", char);
 	return (0);
